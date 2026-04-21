@@ -72,7 +72,7 @@ public class ExtractEmailsFromPDF {
             System.out.println("Emails written to Excel successfully!");
 
         } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());;
+            System.err.println("Error: " + e.getMessage());
         }
     }
 }
