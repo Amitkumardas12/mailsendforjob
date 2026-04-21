@@ -9,13 +9,26 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.*;
 
-
-
 public class ExtractEmailsFromPDF {
 
     public static void main(String[] args) {
-        String pdfPath ="C:\\Users\\amitkumar.das\\Downloads\\3-6 Years - 24-Mar.pdf";   // PDF file
-        String excelPath = "C:\\Users\\amitkumar.das\\Downloads\\emails.xlsx"; // Output Excel
+        String pdfPath = "C:\\Users\\amitkumar.das\\Downloads\\3-6 Years - 21-Apr.pdf";
+        String excelPath = "C:\\Users\\amitkumar.das\\Downloads\\emails.xlsx";
+
+        // Emails to exclude
+        Set<String> excludedEmails = new HashSet<>(Arrays.asList(
+                "swtestingstudio@gmail.com",
+                "puja.patil@pdbtechsolutions.onmicrosoft.com",
+                "hr@pdbtechsolutions.com",
+                "suneetha.thumuru@pdbtechsolutions.onmicrosoft.com"
+        ));
+
+        // Domains to exclude
+        Set<String> excludedDomains = new HashSet<>(Arrays.asList(
+                "tcs.com",
+                "capgemini.com"
+        ));
+
 
         try {
             // Step 1: Read PDF
@@ -30,20 +43,21 @@ public class ExtractEmailsFromPDF {
 
             Set<String> emails = new HashSet<>();
             while (matcher.find()) {
-                emails.add(matcher.group().toLowerCase());
+                String email = matcher.group().toLowerCase();
+                String domain = email.substring(email.indexOf('@') + 1); // Extract domain
+
+                if (!excludedEmails.contains(email) && !excludedDomains.contains(domain)) {
+                    emails.add(email);
+                }
             }
 
             System.out.println("Extracted Emails: " + emails);
 
-            // Step 3: Write Emails to Excel
+            // Step 3: Write Emails to Excel (no header row)
             Workbook workbook = new XSSFWorkbook();
             Sheet sheet = workbook.createSheet("Emails");
 
-            // Create header row
-            Row header = sheet.createRow(0);
-            header.createCell(0).setCellValue("Email ID");
-
-            int rowNum = 1;
+            int rowNum = 0;  // Start from row 0, no header
             for (String email : emails) {
                 Row row = sheet.createRow(rowNum++);
                 row.createCell(0).setCellValue(email);
