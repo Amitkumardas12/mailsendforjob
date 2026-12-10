@@ -82,7 +82,7 @@ public class ExcelEmailSender {
         // SMTP settings
         String smtpHost = "smtp.gmail.com";
         String sender = "amitkumardasit8@gmail.com";          // Your Gmail
-        String password = "vhcy ylll miqc gjvs";         // Gmail App Password (NOT normal password)
+        String password = "";         // Gmail App Password (NOT normal password)
 
         // File to attach (optional)
         String attachment = "C:\\Users\\amitkumar.das\\Downloads\\AmitKumardas_resume.pdf";
