@@ -81,7 +81,7 @@ public class ExcelEmailSender {
 
         // SMTP settings
         String smtpHost = "smtp.gmail.com";
-        String sender = "amitkumardasit8@gmail.com";          // Your Gmail
+        String sender = "";          // Your Gmail
         String password = "";         // Gmail App Password (NOT normal password)
 
         // File to attach (optional)
@@ -115,8 +115,8 @@ public class ExcelEmailSender {
                                 "\n" +
                                 "Thanks & regards,\n" +
                                 "Name- Amit kumar das\n" +
-                                "Contact No - 7008486727 \n" +
-                                "Linkdin - https://www.linkedin.com/in/amitkumardas25/ ",  // Body
+                                "Contact No -\n" +
+                                "Linkdin -/ ",  // Body
                         attachment3);
 
                 sentCount++; //  ADDED: Increment counter on success
